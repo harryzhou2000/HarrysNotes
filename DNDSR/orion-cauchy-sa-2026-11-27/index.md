@@ -337,62 +337,62 @@ The study keeps timing summaries for every timed case, four representative accep
 
 ### Explore the measured memory owners
 
-Each explorer opens at the sum of live allocations across all ranks. Select **Host** or **GPU** to inspect placement, choose **Mean per rank** to divide by the measured rank count, and select a named owner to descend into its buffers. The big-mesh explorers include both step 1 and the final snapshot. The table above reports the largest individual rank peak. Those peaks can occur at different times. The explorers show the live state at each saved instant.
+Each treemap opens with the total live bytes across all ranks at one saved instant. Select a tile to descend the owner hierarchy, or **Up** to return. Use **Memory** to isolate host memory or a CUDA device. The leaf details give the placement, provider and number of contributing buffers and ranks. A leaf represents buffers grouped by owner, placement and provider. For B1 and B2, use **Setup** to switch between step 1 and the final snapshot. In the explorer’s provenance, *peak* sums the ranks’ individual high-water marks, which can occur at different times. The table reports the largest individual rank peak.
 
 On four A100s, S4 held 43.64 GiB of tracked live GPU memory at step zero, while S3 held 77.99 GiB at the step-500 restart. The big CPU pilots held 425.46 GiB and 453.34 GiB across 1,024 ranks. Runtime accounting excludes provider-internal pools, so these values answer a different question from scheduler RSS or total occupied GPU memory.
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S1.html" open>
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S1.html" open>
 <summary><strong>S1</strong> · Small mesh · P1 · one A100</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S1.html">Standalone explorer on GitHub</a></p>
-<iframe title="S1 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S1.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S1 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S2.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S2.html">
 <summary><strong>S2</strong> · Small mesh · P2/Q3 · one A100</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S2.html">Standalone explorer on GitHub</a></p>
-<iframe title="S2 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S2.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S2 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S3.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S3.html">
 <summary><strong>S3</strong> · Small mesh · P3/Q5 · four A100s</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S3.html">Standalone explorer on GitHub</a></p>
-<iframe title="S3 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S3.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S3 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S4.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S4.html">
 <summary><strong>S4</strong> · Small mesh · P2/Q3 · four A100s</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S4.html">Standalone explorer on GitHub</a></p>
-<iframe title="S4 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S4.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S4 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S5.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S5.html">
 <summary><strong>S5</strong> · Small mesh · P2/Q3 · 128 CPU ranks, constant dissipation</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S5.html">Standalone explorer on GitHub</a></p>
-<iframe title="S5 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S5.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S5 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S6.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S6.html">
 <summary><strong>S6</strong> · Small mesh · P3/Q5 · 256 CPU ranks, regular IDDES</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S6.html">Standalone explorer on GitHub</a></p>
-<iframe title="S6 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S6.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S6 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S7.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S7.html">
 <summary><strong>S7</strong> · Small mesh · P2/Q3 · 256 CPU ranks, full upwinding</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/S7.html">Standalone explorer on GitHub</a></p>
-<iframe title="S7 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/S7.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="S7 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/B1.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/B1.html">
 <summary><strong>B1</strong> · Big mesh · P3/Q3 · 1,024 CPU ranks</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/B1.html">Standalone explorer on GitHub</a></p>
-<iframe title="B1 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/B1.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="B1 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
-<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/B2.html">
+<details class="orion-memory" data-source="https://raw.githubusercontent.com/harryzhou2000/resources-0/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/B2.html">
 <summary><strong>B2</strong> · Big mesh · P3/Q5 · 1,024 CPU ranks</summary>
-<p><a href="https://github.com/harryzhou2000/resources-0/blob/8de1fcfdc45c4ddfbc608ae5a97fc1cc374581f4/2026/orion-cauchy-sa-2026-11-27/allocation/B2.html">Standalone explorer on GitHub</a></p>
-<iframe title="B2 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:35rem;border:1px solid #929a9c;border-radius:6px"></iframe>
+<p><a href="https://github.com/harryzhou2000/resources-0/blob/423d23828519269c16e2d43a28abf13707593352/2026/orion-cauchy-sa-2026-11-27/allocation/B2.html">HTML source on GitHub</a> · <a class="orion-download" hidden>Download interactive treemap</a></p>
+<iframe title="B2 memory allocation explorer" sandbox="allow-scripts" style="width:100%;height:clamp(36rem,75vh,54rem);border:1px solid #929a9c;border-radius:6px"></iframe>
 </details>
 
 <script>
@@ -404,7 +404,12 @@ On four A100s, S4 held 43.64 GiB of tracked live GPU memory at step zero, while 
       try {
         const response = await fetch(panel.dataset.source, {credentials:"omit"});
         if (!response.ok) throw new Error(response.status);
-        panel.querySelector("iframe").srcdoc = await response.text();
+        const html = await response.text();
+        panel.querySelector("iframe").srcdoc = html;
+        const download = panel.querySelector(".orion-download");
+        download.href = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+        download.download = panel.dataset.source.split("/").pop();
+        download.hidden = false;
         panel.dataset.loaded = "ready";
       } catch {
         delete panel.dataset.loaded;
