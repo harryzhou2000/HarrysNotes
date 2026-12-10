@@ -1,0 +1,60 @@
+{
+  "MF-IDDES": {
+    "ordering_sha256": "952b0998840c3ea63f52f11d592f6a8606803865de53ecf4a520d17e4b523069",
+    "source_rows": 145986,
+    "rows_sha256": "678f00bbf150d8dfc60b503345c1b5a36ec6388fea9ca03d79129de546a8bb64",
+    "ordered_source": "bsscn32h:data/out/Orion/mf_steady_iddes_cfl2_from10000_20261209/run-D0-S2_0_8000.vtkhdf",
+    "decoded_iddes_slice_max_error": {
+      "Mach": 0.0,
+      "p": 0.0,
+      "T": 0.0
+    }
+  },
+  "MF-SA": {
+    "ordering_sha256": "952b0998840c3ea63f52f11d592f6a8606803865de53ecf4a520d17e4b523069",
+    "source_rows": 145986,
+    "rows_sha256": "ddbb5a8228dec982dc12a2425254d059a02bd7b8e58dff1bd066f3e3bebc0e23",
+    "ordered_source": "bsscn32h:data/out/Orion/mf_steady_sa_physical_cfl2_from10000_20261209/run-D0-S2_0_8000.vtkhdf"
+  },
+  "geometry_verification": {
+    "captured_in": [
+      "MF-LLF I6000",
+      "MF-IDDES I8000",
+      "MF-SA I8000"
+    ],
+    "layout": "SHA-256 over little-endian row-major decoded arrays",
+    "identical_across_all_three": {
+      "Points": {
+        "shape": [
+          9607668,
+          3
+        ],
+        "datatype": "float64",
+        "sha256": "057fe183f488a47fd9ab0a946a1fbe5f96d981f8008f64cce5ba9a83440a1497"
+      },
+      "Connectivity": {
+        "shape": [
+          90922272
+        ],
+        "datatype": "int64",
+        "sha256": "94e8166ef613e7c21c84576abfeb448c2774dc96309dcb9fe829bceaf983b0d8"
+      },
+      "Offsets": {
+        "shape": [
+          14057223
+        ],
+        "datatype": "int64",
+        "sha256": "53047974cee3eb9a95d70cae7569697ebc6d0ea95cded15c52b393245bbc5af2"
+      },
+      "Types": {
+        "shape": [
+          14057222
+        ],
+        "datatype": "uint8",
+        "sha256": "efcfcce767a97e54fb6f32a2dab48dc5ced253575e33b2f79d56500595e7fb53"
+      }
+    },
+    "section_plane_z_over_D": -1e-07,
+    "reference": "MF steady cases used the same four-rank underlying VTK point and cell ordering; the compressed file bytes may differ."
+  }
+}

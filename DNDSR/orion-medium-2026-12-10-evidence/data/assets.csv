@@ -1,0 +1,148 @@
+file,case,frame,contents,width_px,height_px,bytes,sha256
+figures/KO-ST4-RANS/forebody.webp,KO-ST4-RANS,"I2,000",Forebody heat flux,932,866,22698,a9818de62cd4cf06ebb42ac3f0331d2a2a5da63b42adaaeeca7003f38b81e2db
+figures/KO-ST4-RANS/gauges.png,KO-ST4-RANS,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,57775,9ab68d2a1941519efb700b9197b028aa2e33d0e558d604763bcbd75078b0a6b6
+figures/KO-ST4-RANS/symmetry.webp,KO-ST4-RANS,"I2,000","Mach, pressure and temperature",1920,583,81114,6f7a47a07f8ebd1b71fca3bf6b126625e4847ebef10c0cf710314298246addfb
+figures/KO-ST4-TU01/forebody.webp,KO-ST4-TU01,"I2,000",Forebody heat flux,932,866,22510,7c99af28a53484f80d53e77f9f4fbfe8196e1f49462bc05b3e5bf7792932a764
+figures/KO-ST4-TU01/gauges.png,KO-ST4-TU01,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,57323,ddd36fa29e46e075fdc5b05776bd2382c06503d2c159f13fa90d4dce2e438ecb
+figures/KO-ST4-TU01/symmetry.webp,KO-ST4-TU01,"I2,000","Mach, pressure and temperature",1920,583,82594,58926d9fdc4b710f1ac3827ba056afeb3ee3b208c12d5a905180eec95dcb7aaf
+figures/M-IDDES-physical/forebody.webp,M-IDDES-physical,"I4,000",Forebody heat flux,932,866,24668,442ad1c1e1b87166b30e3326fb590ac3f11c5114d48839fea57c6ea97f2c65f4
+figures/M-IDDES-physical/gauges.png,M-IDDES-physical,"I4,000",Meridian heat flux and Run 2 gauges,1221,684,60236,b24f35e7a78d30064bfceb7f7edf9e974005a348e6af49cfc4640b8cf764ba97
+figures/M-IDDES-physical/symmetry.webp,M-IDDES-physical,"I4,000","Mach, pressure and temperature",1920,583,82756,27c275737ca43ced878a4b0034f031968d002273b871d4a13639541358669ca3
+figures/M-IDDES-scalar/forebody.webp,M-IDDES-scalar,"I4,000",Forebody heat flux,932,866,24338,2575c735f8c1c16e3c928877fefd21ff5d5c5809f1a1f54d29e761bd873b594d
+figures/M-IDDES-scalar/gauges.png,M-IDDES-scalar,"I4,000",Meridian heat flux and Run 2 gauges,1221,684,59606,074f602a60976630d28fe8acaf1ccbfa5a2a1a5449fe7e391d4d69963eddb01b
+figures/M-IDDES-scalar/symmetry.webp,M-IDDES-scalar,"I4,000","Mach, pressure and temperature",1920,583,82732,f41277a12360a964d95afd9233251222b3d8c16d060cf6d0d6fd6965a2769eb1
+figures/M-KO-ST4/forebody.webp,M-KO-ST4,"I8,000",Forebody heat flux,932,866,22884,74eee0c96f31e88fd6d6ba12aaf9af67ac77174f1a5446ed1731de0c92aaa0ca
+figures/M-KO-ST4/gauges.png,M-KO-ST4,"I8,000",Meridian heat flux and Run 2 gauges,1221,684,56444,220e8142912636627fe1719fa2b4e02556bf07c431acb4d20ef8d55525d9e3c9
+figures/M-KO-ST4/symmetry.webp,M-KO-ST4,"I8,000","Mach, pressure and temperature",1920,583,81784,425fc71ee0b7de2a0d290266ffe39c19d80ebdedb0789fad6716ca0c680e5959
+figures/M-LLF/forebody.webp,M-LLF,"I6,000",Forebody heat flux,932,866,31738,709ce5f7b5b4752c8da4969d9735734b1740e38ede7add876f02c6dda7a4759d
+figures/M-LLF/gauges.png,M-LLF,"I6,000",Meridian heat flux and Run 2 gauges,1221,684,57750,94ddda27def4f302d81077ee3c581d31f02f548ca126890b983f31ccba9bebfd
+figures/M-LLF/symmetry.webp,M-LLF,"I6,000","Mach, pressure and temperature",1920,583,80384,ea9c82ad3c5af69a5d5c8f891a09a0ab6bdb46c2647923ad0d05a98192c7359e
+figures/M-ST1/forebody.webp,M-ST1,"I6,000",Forebody heat flux,932,866,30488,8a786b65a9894042570c477dd22473ac0b4102d1eb80176b7680c4e467097b24
+figures/M-ST1/gauges.png,M-ST1,"I6,000",Meridian heat flux and Run 2 gauges,1221,684,58297,077fafdf6c49e7620170fdf5ca82c66502adcf29256c4903852ea7ffc4b6a121
+figures/M-ST1/symmetry.webp,M-ST1,"I6,000","Mach, pressure and temperature",1920,583,79754,8de947474c7ebdf9b6cee3aadf832f798a8e8c982ce16c7170f121b2f070c6ff
+figures/M-ST2/forebody.webp,M-ST2,"I6,000",Forebody heat flux,932,866,23632,e6a35eadadc1aad225d362ad4d8a71386e79cb6a5a435c347de3bab947eee99f
+figures/M-ST2/gauges.png,M-ST2,"I6,000",Meridian heat flux and Run 2 gauges,1221,684,57255,00fa5160ba46d93f110eda26f0e107e751779c4b837237d7be14a8cb9277095d
+figures/M-ST2/symmetry.webp,M-ST2,"I6,000","Mach, pressure and temperature",1920,583,80444,66c176d33685c1ec66b869527641a7771f382a779263575cc6048cdca6faedcc
+figures/M-ST3-1/forebody.webp,M-ST3-1,"I8,000",Forebody heat flux,932,866,24058,bf75fbe003258c76424be68052be9edaea15002c9b4feed0c4b844020072199a
+figures/M-ST3-1/gauges.png,M-ST3-1,"I8,000",Meridian heat flux and Run 2 gauges,1221,684,58445,c079bee812487f3e20edbbb8d95bbcdab42d239d10eedaacb409fc96ae0e5c47
+figures/M-ST3-1/symmetry.webp,M-ST3-1,"I8,000","Mach, pressure and temperature",1920,583,81676,fbd9ab4891a758317ccfbfa92393bdcd04e95186e3468507e8cbd8cc96a5d849
+figures/M-ST3/forebody.webp,M-ST3,"I6,000",Forebody heat flux,932,866,23826,a63edbfb122e0648dda5f6700409a64bd994006257cd2f86243d812be43bcb9b
+figures/M-ST3/gauges.png,M-ST3,"I6,000",Meridian heat flux and Run 2 gauges,1221,684,57515,a769310b05c572c7eb17a6c7d142e3631e9d012ae1f7bc0963733089879ecae4
+figures/M-ST3/symmetry.webp,M-ST3,"I6,000","Mach, pressure and temperature",1920,583,81236,e840747f260ac467178ff7a198b700e25d3a25e5196265c26aa2457d83b65a9a
+figures/M-seed-IDDES/forebody.webp,M-seed-IDDES,"I8,079",Forebody heat flux,932,866,25308,a61b135cf7bdaf49a516cf0cf9f8e7a0c3a0afa548331f941d4a3a2ab840ff61
+figures/M-seed-IDDES/gauges.png,M-seed-IDDES,"I8,079",Meridian heat flux and Run 2 gauges,1221,684,58188,0100b07e5bc2b3308cab0461d4329acf73ce5f69273d626d80ff9ca62fc11270
+figures/M-seed-IDDES/symmetry.webp,M-seed-IDDES,"I8,079","Mach, pressure and temperature",1920,583,82562,0b18fff9649a1ca0745348da944e70ced58eaa5612d975279bafe5696872c996
+figures/M-seed-WMLES/forebody.webp,M-seed-WMLES,"I3,209",Forebody heat flux,932,866,25822,1f277831438c2a81fcaeb647a6671cca3cd2ff62b3a24c0ccac42b555cd634c2
+figures/M-seed-WMLES/gauges.png,M-seed-WMLES,"I3,209",Meridian heat flux and Run 2 gauges,1221,684,64199,91b82aa856c5718a74cbe19e4bbb6d2885e2a1f923073c82864b724cd5b4fcf2
+figures/M-seed-WMLES/symmetry.webp,M-seed-WMLES,"I3,209","Mach, pressure and temperature",1920,583,82022,9ef4241590a47f849df1507c084607bd50e076cbb5d6bc33b3ba6327d476b27a
+figures/M1-SYMLIM/forebody.webp,M1-SYMLIM,"S4,000",Forebody heat flux,932,866,25124,159d324f03d048a595e7b59dcce4aaf388181a303c56b2405a71cc0861e1a859
+figures/M1-SYMLIM/gauges.png,M1-SYMLIM,"S4,000",Meridian heat flux and Run 2 gauges,1221,684,59534,f9a016f3461bc40fecbb6f70f8c8b404bec0dce3e1c81972fcc2809fdf37eb62
+figures/M1-SYMLIM/q10.webp,M1-SYMLIM,"S4,000","Q*=10, oblique and top, speed coloring",1864,874,65012,8b7e9aee84a70cf8887e126f93f69825b86f09cf5e055f91a497340bc231f0d3
+figures/M1-SYMLIM/symmetry.webp,M1-SYMLIM,"S4,000","Mach, pressure and temperature",1920,583,85392,71777c177a5e5ab7834171867a6a15977fdc2d7385529246644532cf2912bf59
+figures/M1/forebody.webp,M1,"S4,000",Forebody heat flux,932,866,24168,0b68093efe39b2457a4cb13ee2e1c29d271d1608fddf6b72867aea284407adc1
+figures/M1/gauges.png,M1,"S4,000",Meridian heat flux and Run 2 gauges,1221,684,58096,4bec8205572974069ee6faedc49cc94dbf2c448a7dc72b8fe8e74c84b37d4586
+figures/M1/q10.webp,M1,"S4,000","Q*=10, oblique and top, speed coloring",1864,874,64722,2f0be012b5edc07b5992a9719507d8594d0e076ac39659f2478538887865e71e
+figures/M1/symmetry.webp,M1,"S4,000","Mach, pressure and temperature",1920,583,84426,e27f26a22d34b9c18b66d2e4ce12911f0abdc848864427318eed392d90b34ef6
+figures/M2-SYMLIM/forebody.webp,M2-SYMLIM,"S5,000",Forebody heat flux,932,866,23936,28a2ea63a73489eb567245c83bb7227b4c5edc42b496d5134fa236228f676212
+figures/M2-SYMLIM/gauges.png,M2-SYMLIM,"S5,000",Meridian heat flux and Run 2 gauges,1221,684,57508,4e5a7e65edb8f26632936fa68e4b35d0cd649872e367e92b0466137417a9c3af
+figures/M2-SYMLIM/q10.webp,M2-SYMLIM,"S5,000","Q*=10, oblique and top, speed coloring",1864,874,64596,bdd67751397cf167bfc1aa13ce48c8f63129e27cf936ddb5df7701efc943ef5d
+figures/M2-SYMLIM/symmetry.webp,M2-SYMLIM,"S5,000","Mach, pressure and temperature",1920,583,85774,02c5bd8303953eaf68a21ee6a8941cc0c16af3602bcdc690a277b4cbaea8f04d
+figures/M2-W1/forebody.webp,M2-W1,"S8,000",Forebody heat flux,932,866,24588,a82eb3afd80b2252200e17bab19a451c3a79a485e7e33428ab9595187ef12f77
+figures/M2-W1/gauges.png,M2-W1,"S8,000",Meridian heat flux and Run 2 gauges,1221,684,57966,673429fca4c4ad63247e1b194c4d59bf23747067d0bf82145625cee42cd4454f
+figures/M2-W1/q10.webp,M2-W1,"S8,000","Q*=10, oblique and top, speed coloring",1864,874,64506,b87557707da0a4476bf10d5d8dd3bbbd5ee4d9f5114f2942ec2a5a486cddeb19
+figures/M2-W1/symmetry.webp,M2-W1,"S8,000","Mach, pressure and temperature",1920,583,85244,cb6d3829989c61279bf4031958ae56d75b0cdef3b803715bba796cd036bfe9ed
+figures/M2-value-only/forebody.webp,M2-value-only,"S6,500",Forebody heat flux,932,866,24098,4d18b15de8e8b51d14addc15ba8790e2d51ab4903a083889c8824ce473015031
+figures/M2-value-only/gauges.png,M2-value-only,"S6,500",Meridian heat flux and Run 2 gauges,1221,684,58694,38cb22e4db772cd35be9b5be0e39576272467bb6047df324104abe7de5906d9b
+figures/M2-value-only/q10.webp,M2-value-only,"S6,500","Q*=10, oblique and top, speed coloring",1864,874,64654,48666295b4222f80fddba51c03f8f4a92ac8475e14360ebb35ad9b4356e2e2d6
+figures/M2-value-only/symmetry.webp,M2-value-only,"S6,500","Mach, pressure and temperature",1920,583,86086,236f69520c3afde455a7494b2a14d289bedad613c19411ec1544eaf6de81f1ad
+figures/M2/forebody.webp,M2,"S10,000",Forebody heat flux,932,866,23870,3858292b8a63ba272ca6195407e76c6ae4d3bbe3932e138d3f2c92ee32f0a57a
+figures/M2/gauges.png,M2,"S10,000",Meridian heat flux and Run 2 gauges,1221,684,54910,bec3db57c41d01f54b3e20f245ddd27115a54b49f78a8e6e48d79bf0d01bcdfe
+figures/M2/q10.webp,M2,"S10,000","Q*=10, oblique and top, speed coloring",1864,874,63310,df674557b759db5e3ff97b298eb821674db5ba7b1aa0fb03081c152481517f15
+figures/M2/symmetry.webp,M2,"S10,000","Mach, pressure and temperature",1920,583,84582,8475c81ad0c6f8febc9fe341e04301cb0888a5f77f9344115f2d23c51f635a0a
+figures/M3/forebody.webp,M3,"S3,000",Forebody heat flux,932,866,23882,48739e1bb60234503f9ff22587d6e0d169c9382772d80d75c6775e07169100de
+figures/M3/gauges.png,M3,"S3,000",Meridian heat flux and Run 2 gauges,1221,684,56913,254b129dc3288d81e6360b42756c3ad4af6554b3a9e86828003f7b701ccb7fb1
+figures/M3/q10.webp,M3,"S3,000","Q*=10, oblique and top, speed coloring",1864,874,52798,ab13bab81f06659db165d71cd9988ce9b4423b1d36685a72f5f404ea14ee5773
+figures/M3/symmetry.webp,M3,"S3,000","Mach, pressure and temperature",1920,583,81202,b05144266a3f2f436c1f9f4b003d5c79cf8070765fd6e7631f5549b8593ea411
+figures/M4-W1/forebody.webp,M4-W1,"S5,000",Forebody heat flux,932,866,24024,7398c43f3c4cbf37c49d0c1c087319ee596cd9706c1a45d6699519b368a05c44
+figures/M4-W1/gauges.png,M4-W1,"S5,000",Meridian heat flux and Run 2 gauges,1221,684,59427,89de5a19a91412705aed6bb01234ae6461d36caa549b129b61331cab5d6014ff
+figures/M4-W1/q10.webp,M4-W1,"S5,000","Q*=10, oblique and top, speed coloring",1864,874,59600,a4c7eb7079313f4563954133b6bd4778468f4f6a062c10dd75db9ff49eed0a4a
+figures/M4-W1/symmetry.webp,M4-W1,"S5,000","Mach, pressure and temperature",1920,583,82980,824c7f3020cf08934090d08e27de69a661129d22c7c73f506dcacf2a709cdf67
+figures/M4/forebody.webp,M4,"S10,000",Forebody heat flux,932,866,23928,67f8a017b6dd01716c56c313f587dcaabc8aeaef99c883e88c6fb5b8107ecf3e
+figures/M4/gauges.png,M4,"S10,000",Meridian heat flux and Run 2 gauges,1221,684,55228,639adf10e9a0c3f991891cec520e0e5b97a8dab7b55463af9c7e43383ea74f80
+figures/M4/q10.webp,M4,"S10,000","Q*=10, oblique and top, speed coloring",1864,874,58426,9d8d11eeef26662952e491d6521be375166bb0332c378e0a75186d00fc0ca141
+figures/M4/symmetry.webp,M4,"S10,000","Mach, pressure and temperature",1920,583,81926,0a747db985c47cfbbe2185aa232028bbb6525cb1cd02027f18d272e2847aa604
+figures/M5-WMLES-RM9/forebody.webp,M5-WMLES-RM9,"S5,000",Forebody heat flux,932,866,25704,aaf3ab5d82f8742b0c91843890f39fd4fc263e42676de9e4e7395bbce1c25d94
+figures/M5-WMLES-RM9/gauges.png,M5-WMLES-RM9,"S5,000",Meridian heat flux and Run 2 gauges,1221,684,59598,6d6dda13499ac916eb4faf516f8b2c41d406fda904db27b8f82eea3350876b58
+figures/M5-WMLES-RM9/q10.webp,M5-WMLES-RM9,"S5,000","Q*=10, oblique and top, speed coloring",1864,874,66186,20367184796638aeee0b0dc010b96ef4c11928f37c3e8d0a34f41e9e4ee1cba1
+figures/M5-WMLES-RM9/symmetry.webp,M5-WMLES-RM9,"S5,000","Mach, pressure and temperature",1920,583,86340,c0b677c909463a5676c81184e71fa25745df5468ff2c1ea07fbecb8179462e79
+figures/M5-WMLES/forebody.webp,M5-WMLES,"S5,000",Forebody heat flux,932,866,25296,12e1f5bb5a63d945c6b6d23b727c7c6f67ec907939dd5a054f2b14f50b375f75
+figures/M5-WMLES/gauges.png,M5-WMLES,"S5,000",Meridian heat flux and Run 2 gauges,1221,684,58583,151ab7676d64cdaf5b27d3196a964df95d8972f23aa18b6db76c696231ff0a2e
+figures/M5-WMLES/q10.webp,M5-WMLES,"S5,000","Q*=10, oblique and top, speed coloring",1864,874,64906,8bc5347da917c8db8b214040095fcd84041fdf785abe9b5e716977b554b52ccc
+figures/M5-WMLES/symmetry.webp,M5-WMLES,"S5,000","Mach, pressure and temperature",1920,583,85674,74868acc86be22579dd39cf49557e5b120047bd34dfa905e1360d9905ab94d53
+figures/M5/forebody.webp,M5,"S5,000",Forebody heat flux,932,866,24488,a548305d79319c1162ecc1c97c46bfdcec7b8e05c1114527eeb6fd0cfbdde4c0
+figures/M5/gauges.png,M5,"S5,000",Meridian heat flux and Run 2 gauges,1221,684,56938,9f59727009e8d1cafb25a0c6876a39397c9808667eab980e27701bd2bed8c998
+figures/M5/q10.webp,M5,"S5,000","Q*=10, oblique and top, speed coloring",1864,874,64636,b3c198d45ecab10e30fc85f1e03ebd7b3bd29eb3028464b714a8c1d154b747e3
+figures/M5/symmetry.webp,M5,"S5,000","Mach, pressure and temperature",1920,583,84660,4384e8bfc57b194d12b3cc36156b5b14b72523f7c023877dfd8c95ca4e1d2b45
+figures/M7-NS-FU/forebody.webp,M7-NS-FU,S500,Forebody heat flux,932,866,27368,814d6a2305ad774f951c1c8f8750b0e3478f99897ef03177a3a04529c4d90fe8
+figures/M7-NS-FU/gauges.png,M7-NS-FU,S500,Meridian heat flux and Run 2 gauges,1221,684,58040,cdcfec5a6f62ffa67d5c38e58f5f36befd39bcfb07a1adedf7407056582ae6d9
+figures/M7-NS-FU/q10.webp,M7-NS-FU,S500,"Q*=10, oblique and top, speed coloring",1864,874,55096,a1a730795b2eb4b11f5ae9dddbc264312a158101d18a3e7a8e54e60e720715e7
+figures/M7-NS-FU/symmetry.webp,M7-NS-FU,S500,"Mach, pressure and temperature",1920,583,82072,4cd81d80534c7e95ccce5adc911e296822da5877fbbf51d8947a10fc784eb93f
+figures/M8-NS-FU/forebody.webp,M8-NS-FU,S500,Forebody heat flux,932,866,43056,fc319d4073df4814b272daf573705f8d19081a81e9b1e20308b2b92ed10fe1e8
+figures/M8-NS-FU/gauges.png,M8-NS-FU,S500,Meridian heat flux and Run 2 gauges,1221,684,61494,9c0e4af17a4322367cfdc9210fead7ceecc58c2c653ad0b5194b83006bcb4ab1
+figures/M8-NS-FU/q10.webp,M8-NS-FU,S500,"Q*=10, oblique and top, speed coloring",1864,874,60848,8c9d4f39520535f5fb088ca66c701047d2e773d304f2d204fb54660398a4498a
+figures/M8-NS-FU/symmetry.webp,M8-NS-FU,S500,"Mach, pressure and temperature",1920,583,83456,08c8e218ba461c8da6df6306b0284f730a421e41026fb59db8d874a88273e4e4
+figures/MF-IDDES/forebody.webp,MF-IDDES,"I8,000",Forebody heat flux,932,866,29922,a9da7932f2ec7285bfabb0175ad0c613a8dcd9ba63953d5ab43e75249317f19e
+figures/MF-IDDES/gauges.png,MF-IDDES,"I8,000",Meridian heat flux and Run 2 gauges,1221,684,72246,ee1aeea0a7d91ef315c46a793b759f2f4209fcee3b1d05dba1f4c97f2bf00221
+figures/MF-IDDES/symmetry.webp,MF-IDDES,"I8,000","Mach, pressure and temperature",1920,583,83230,db9f79e9cbf216c7183fc714b02ea5d4d1c32451898bc8e49df5777552d15d82
+figures/MF-LLF/forebody.webp,MF-LLF,"I6,000",Forebody heat flux,932,866,42666,e0592e3e03f2d7de5f027feb8ff32e611d9bd67b4a1f4e076b140a4cc911b0e0
+figures/MF-LLF/gauges.png,MF-LLF,"I6,000",Meridian heat flux and Run 2 gauges,1221,684,68639,f7c3f395eb9ebb13b6ab0ea291f631dd09a30d10260ba7b003110f58656d9b01
+figures/MF-LLF/symmetry.webp,MF-LLF,"I6,000","Mach, pressure and temperature",1920,583,81836,51e06ba52115b75f803c41e06b4090b20a9a245318d17ae179aa8142dc92d172
+figures/MF-SA/forebody.webp,MF-SA,"I8,000",Forebody heat flux,932,866,29706,706a3ce1f4ab50506d7ececf9dd5e4926be0989ebebda77df57617ba406ed3db
+figures/MF-SA/gauges.png,MF-SA,"I8,000",Meridian heat flux and Run 2 gauges,1221,684,71584,16fb9046b7cffcab0aefabb63a1d8d1e2f8b02608459d97f5d372cc171629f14
+figures/MF-SA/symmetry.webp,MF-SA,"I8,000","Mach, pressure and temperature",1920,583,81810,f246d21fa70ea7ce270794ca975e2cc180456fba104f9dd1adadfe8c0cd9c09b
+figures/MF1/forebody.webp,MF1,"S2,000",Forebody heat flux,932,866,30426,ed019ac039a87e4ea45b0b4db5c9a8e09a5164535a78c9b72463dbca7c799fc7
+figures/MF1/gauges.png,MF1,"S2,000",Meridian heat flux and Run 2 gauges,1221,684,73990,1ff76da5cad0da509541e6c38e301d7086d73d715242b5f933c497b3e3060f4f
+figures/MF1/q10.webp,MF1,"S2,000","Q*=10, oblique and top, speed coloring",1864,874,83544,2420e3d89368083a54f6a77f251a02a5115233e11dd2fa5a024ff5aa7d974bac
+figures/MF1/symmetry.webp,MF1,"S2,000","Mach, pressure and temperature",1920,583,85426,1f351a0f25ed8b9cd86245a416f9c6121fb871d7a080f49b629977e70962a1bd
+figures/ST3-CAC/forebody.webp,ST3-CAC,"I2,000",Forebody heat flux,932,866,23848,d1f28a34aefaaf1b4b988164a819d8d2081df0ace4e08143aca09ccf01a21c86
+figures/ST3-CAC/gauges.png,ST3-CAC,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,58015,834fffd7c373f5ffda49401be4451b002d4b0bb659eb209a98824ea320e4d7be
+figures/ST3-CAC/symmetry.webp,ST3-CAC,"I2,000","Mach, pressure and temperature",1920,583,82846,e0e9b27b4e7cfb93f14b2e5287ae38e83398586d5070a34a5b3c495f94e46e57
+figures/ST3-LAM-WM1-donor/forebody.webp,ST3-LAM-WM1-donor,"I2,000",Forebody heat flux,932,866,27070,9649ad045b7be8e7b60afc55fc5ca52c984e0747a62a111bab05bb085c062019
+figures/ST3-LAM-WM1-donor/gauges.png,ST3-LAM-WM1-donor,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,62277,f54acab871da1c325787c41b683d8d611ed1908990f041d79230127cdc1c43be
+figures/ST3-LAM-WM1-donor/symmetry.webp,ST3-LAM-WM1-donor,"I2,000","Mach, pressure and temperature",1920,583,82240,9713a8b066b3eb66c147d440cd218349f7a03a9b43f72fd0bbfb192a3ce4f78e
+figures/ST3-LAM-WM1-sparse5-first-valid/forebody.webp,ST3-LAM-WM1-sparse5-first-valid,"I2,000",Forebody heat flux,932,866,27658,5d4ad09902c60f1beb0f355b3404ca57da414ea38b0c0b2274fad1bde7538167
+figures/ST3-LAM-WM1-sparse5-first-valid/gauges.png,ST3-LAM-WM1-sparse5-first-valid,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,64514,f0b8caf23555ebdd575b8e4202cdaf9a3617890d87e18a600d471c0aa47a0952
+figures/ST3-LAM-WM1-sparse5-first-valid/symmetry.webp,ST3-LAM-WM1-sparse5-first-valid,"I2,000","Mach, pressure and temperature",1920,583,83608,e8180a129e3a6b9d6de3800aeb2b55f0160063dc2eed38e23f28ecadbe4a4462
+figures/ST3-LAM-WM1-sparse5-sampled/forebody.webp,ST3-LAM-WM1-sparse5-sampled,"I2,000",Forebody heat flux,932,866,27636,0225877e4bdd8aa986c419f67684ab88cc54ccc171b174833645240028a4e91a
+figures/ST3-LAM-WM1-sparse5-sampled/gauges.png,ST3-LAM-WM1-sparse5-sampled,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,63953,314f6ec0e3547146010ab8b1f3faf0184d69a4b13521a37be46479e06b884b48
+figures/ST3-LAM-WM1-sparse5-sampled/symmetry.webp,ST3-LAM-WM1-sparse5-sampled,"I2,000","Mach, pressure and temperature",1920,583,83592,562c4c22c135d54b796719cd69d3c7a743772ecf7b4eccd5f83add31bf0f976c
+figures/ST3-LAM-WM1-sparse5/forebody.webp,ST3-LAM-WM1-sparse5,"I2,000",Forebody heat flux,932,866,26848,d56c1dafa90ca8c69b6f1b9c9a0ffbf722bc020983c9506e81688a4fb2fb16eb
+figures/ST3-LAM-WM1-sparse5/gauges.png,ST3-LAM-WM1-sparse5,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,62513,3e1e61edbcc7cd55f1fc639c0fee1c0def0e6166606d9316ba99eafbb66f791a
+figures/ST3-LAM-WM1-sparse5/symmetry.webp,ST3-LAM-WM1-sparse5,"I2,000","Mach, pressure and temperature",1920,583,82730,6b4d30a752472167dd85ecc23ff4624a44dc3ef537cc58a77a2290e6028464f0
+figures/ST3-LAM-WM1/forebody.webp,ST3-LAM-WM1,"I2,000",Forebody heat flux,932,866,26492,b124e96a49f9decabee2cba6611d79f1e95cc60726b5feb4f73dfdf7958122b5
+figures/ST3-LAM-WM1/gauges.png,ST3-LAM-WM1,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,61250,0f7de938dff6e8a0eb6f94c768c460736980312926a06b6088cdaa6536ec71fb
+figures/ST3-LAM-WM1/symmetry.webp,ST3-LAM-WM1,"I2,000","Mach, pressure and temperature",1920,583,82592,0dd1f5f1b2f8f67527fb49db518bbeb9e45d56cd238a6b0623350e8bf2cf0671
+figures/ST3-LAM/forebody.webp,ST3-LAM,"I2,000",Forebody heat flux,932,866,22154,93eaf9cbaa19791e1ac2c5f576f647034f2633d1bb2b5ac7b8dc08bffb104cbc
+figures/ST3-LAM/gauges.png,ST3-LAM,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,56878,a9e78abb22449362e4b8f5d7f780d955da35e2c3cabab56ab7ef540fcda00361
+figures/ST3-LAM/symmetry.webp,ST3-LAM,"I2,000","Mach, pressure and temperature",1920,583,82702,a3b9e941cf667ad3821acf39eb601e7626f43cf601fe4d3c7c62ab09f321e3f6
+figures/WM1-Fu-sparse5/forebody.webp,WM1-Fu-sparse5,"I2,000",Forebody heat flux,932,866,26642,d789f6b2f571ea889c0756db12127235d28f5aa710d9e9fbd096044c61ab4692
+figures/WM1-Fu-sparse5/gauges.png,WM1-Fu-sparse5,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,61477,db5496633c8f59896a92973b0cdb24e6cb6dfe48fe8f2e463455cc0a8a89bec0
+figures/WM1-Fu-sparse5/symmetry.webp,WM1-Fu-sparse5,"I2,000","Mach, pressure and temperature",1920,583,81944,8520872fe6fe9c153c7dfada057c1e9d11cd99966ecec7fd44ede27b4f281550
+figures/WM1-mixed-dense/forebody.webp,WM1-mixed-dense,"I2,000",Forebody heat flux,932,866,30240,9d8fe67305d3763f168d14a52d2b1f1402a026d3c560752bd2486ed93d843ddb
+figures/WM1-mixed-dense/gauges.png,WM1-mixed-dense,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,57118,40cf5b76d8c900a82b96056a5608eba7cceb0909a737059d7b5ad21d011122ec
+figures/WM1-mixed-dense/symmetry.webp,WM1-mixed-dense,"I2,000","Mach, pressure and temperature",1920,583,82004,45ea235de9814f1594691a354d48b64ecd14d16fe249a7810d6d2a87c379abf8
+figures/WM1-mixed-sparse5/forebody.webp,WM1-mixed-sparse5,"I2,000",Forebody heat flux,932,866,30322,93d4748ab0db2ede58c9f450a38f6291917855ca7313f1af6e047e84d84346c1
+figures/WM1-mixed-sparse5/gauges.png,WM1-mixed-sparse5,"I2,000",Meridian heat flux and Run 2 gauges,1221,684,56838,0f361529f93d2f8098efcec5b056839e1ce0e3481182658a45412b58e9093da8
+figures/WM1-mixed-sparse5/symmetry.webp,WM1-mixed-sparse5,"I2,000","Mach, pressure and temperature",1920,583,82192,a79fd17ba1e9725fdc5f2f6a549eaae2177ffb3fb8d6c9b7948fe62fb6516da6
+figures/findings/downstream.webp,,,Exploratory comparison,1587,1550,190152,c494e97e34576337fd0f4c43f99389503a4834f99a7ed741262a127470c15bb6
+figures/findings/lateral-cut.webp,,,Exploratory comparison,1920,756,60656,4cd65cad9a2d2052cc9d83e7a56e913ff9e644be6a6e46aa29432e29c3e30b52
+figures/findings/llf-oil.webp,,,Exploratory comparison,1856,1550,210326,ae853ddd05d86efe6220341c75c47d93c8def94343d97e93b47f23435de0ebbb
+figures/findings/mf1-oil.webp,,,Exploratory comparison,1920,915,248666,c7cc84982cfd24422980f9cce7ae80884fed62975ab5d1b149512021c62b84ab
+figures/findings/mixed.webp,,,Exploratory comparison,1920,1119,92842,8e900b9834d891e8ff271ff9fe2a50533d07ef0366b47f5946d0ad051c0aa2d9
+figures/findings/shock.webp,,,Exploratory comparison,1920,576,105264,2ad98a88e7065cbd30674da38a939ea99971796d3f5b0747f9b6b3a417ffb416
+figures/findings/stagnation-flux.webp,,,Exploratory comparison,1920,1254,261110,26e1759049f8415afbb8886c260d3a02d70c8045d769660e5d585b198ce0ff7f
+figures/findings/value-only.webp,,,Exploratory comparison,1920,1515,127466,6ad11299b77e1f441ef646380c37a24e707179e87b2fafb7fe910758b6fadee9
+figures/findings/wall-normal.webp,,,Exploratory comparison,1920,1312,123400,07b8a26e8e776ba46b9db8cc60cc3f66c418620dcb9291ec56c523132ced8aff
+figures/performance/cpu-convergence.webp,,,Performance,1477,1550,102642,a4da26854998d225034912db05aec8bedc65cee68121864ffe6a78a802310091
+figures/performance/p1-timeline.webp,,,Performance,1920,1230,73258,b0e6cca6dc9562c9dbb2d9d8cab0d4002a2a3b7c78b902185752b9015d5912bc
+figures/performance/p2-timeline.webp,,,Performance,1920,1230,69966,27886ae3f6129818cc01db371d4382cc2eee928cc7ac5ff4a1128d925622e50a
