@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU 选型器 · 2026 年 12 月市场快照</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --canvas: #f0f3f6;
+      --ink: #152c3e;
+      --dim: #506478;
+      --border: #cbd6df;
+      --accent: #156c59;
+      --ampere: #75859b;
+      --ada: #278570;
+      --blackwell: #3b73b1;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 14px/1.55 system-ui, sans-serif; }
+    header { background: #152c3e; color: #fff; padding: 1.5rem max(18px, calc((100% - 1240px) / 2)); }
+    header p { margin: 0; color: #c7d8e7; }
+    h1, h2 { margin: 0; line-height: 1.25; }
+    h1 { font-size: clamp(1.45rem, 4vw, 2rem); margin-bottom: .3rem; }
+    h2 { font-size: 1.05rem; }
+    main { max-width: 1280px; padding: clamp(10px, 2vw, 20px); margin: auto; }
+    nav, .actions, .legend, .quick { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    nav { margin-bottom: .8rem; }
+    button, input, select { font: inherit; }
+    button, input[type="number"], input[type="search"], select {
+      color: var(--ink); background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: .45rem .65rem;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #2365a7; outline-offset: 2px; }
+    input[type="number"], input[type="search"], select, input[type="range"] { width: 100%; min-width: 0; }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+    label, .note { font-size: .8rem; color: var(--dim); }
+    label { display: block; margin-bottom: .2rem; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: .75rem; align-items: start; }
+    .budget { grid-column: span 2; }
+    .check { display: flex; align-items: center; gap: .3rem; color: var(--ink); }
+    .quick button { font-size: .74rem; padding: .2rem .45rem; }
+    .panel, .kpi { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .panel { margin-bottom: .8rem; }
+    .heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: .55rem; margin-bottom: .8rem; }
+    .kpi strong { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    .kpi span { overflow-wrap: anywhere; }
+    .table-wrap { overflow: auto; max-height: 35rem; border: 1px solid var(--border); border-radius: 6px; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .8rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: .45rem .55rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 1; background: #e7edf4; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f0f8f5; }
+    td input[type="number"] { width: 6rem; text-align: right; }
+    .tag { font-size: .72rem; color: #824719; background: #fff1df; border-radius: 4px; padding: .06rem .3rem; }
+    .chart { display: grid; gap: .5rem; }
+    .chart-row { display: grid; grid-template-columns: minmax(95px, 1fr) minmax(30px, 2fr) 7rem; gap: .45rem; align-items: center; }
+    .track { height: .72rem; border-radius: 3px; background: #e7edf4; overflow: hidden; }
+    .chart-val { text-align: right; font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .dot { display: inline-block; height: .55rem; width: .55rem; margin-right: .2rem; border-radius: 2px; }
+    .fill { height: 100%; border-radius: 3px; }
+    .Ampere { background: var(--ampere); }
+    .Ada { background: var(--ada); }
+    .Blackwell { background: var(--blackwell); }
+    a { color: #215b95; }
+    @media (max-width: 420px) {
+      .chart-row { grid-template-columns: minmax(85px, 1fr) minmax(30px, 1fr) 6rem; }
+      .panel { padding: 10px; }
+    }
+    @media (max-width: 290px) { .budget { grid-column: span 1; } }
+    @media print {
+      nav, .controls, button { display: none !important; }
+      body, header { background: white; color: black; }
+      header p { color: black; }
+      .panel { break-inside: avoid; }
+      .table-wrap { max-height: none; }
+      .track, .dot { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header id="banner">
+    <h1>GPU 选型器</h1>
+    <p>中国大陆 · 38 款 RTX · 2026 年 12 月 9 日市场估价快照</p>
+  </header>
+  <main>
+    <nav aria-label="选型器视图">
+      <button type="button" data-tab="planner" aria-pressed="true" aria-controls="planner">多卡选型</button>
+      <button type="button" data-tab="market" aria-pressed="false" aria-controls="market">型号与估价</button>
+      <button type="button" data-tab="notes" aria-pressed="false" aria-controls="notes">计算与来源</button>
+    </nav>
+    <noscript><p>请启用 JavaScript 以使用选型器。</p></noscript>
+    <section id="planner">
+      <div class="panel">
+        <div class="heading"><h2>预算与筛选</h2><span class="note" id="saveStatus"></span></div>
+        <div class="controls">
+          <div class="budget">
+            <label for="budget">总预算（元）</label>
+            <input id="budget" type="number" min="5000" max="500000" step="1000" value="500000">
+            <input id="budgetRange" type="range" min="5000" max="500000" step="1000" value="500000" aria-label="总预算滑块">
+            <div class="quick" id="quick"></div>
+          </div>
+          <div>
+            <label for="count">卡数上限</label>
+            <select id="count"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select>
+          </div>
+          <div>
+            <label for="minVram">单卡显存下限（GB）</label>
+            <select id="minVram"><option value="0">不限</option><option>12</option><option>16</option><option>20</option><option>24</option><option>32</option><option>48</option><option>72</option><option>84</option><option>96</option></select>
+          </div>
+          <div>
+            <label for="arch">架构</label>
+            <select id="arch"><option value="All">全部</option><option>Ampere</option><option>Ada</option><option>Blackwell</option></select>
+          </div>
+          <div>
+            <label for="category">产品类别</label>
+            <select id="category"><option value="All">全部</option><option>GeForce</option><option value="Professional">专业卡</option></select>
+          </div>
+          <div>
+            <label for="powerCap">GPU 功耗上限（kW）</label>
+            <input id="powerCap" type="number" min="0" step="0.1" value="0" aria-describedby="powerNote">
+            <span id="powerNote" class="note">0 表示不限</span>
+          </div>
+          <div>
+            <label for="reserve">非 GPU 开支预留（元）</label>
+            <input id="reserve" type="number" min="0" max="500000" step="1000" value="0">
+          </div>
+          <div>
+            <label for="rank">排序指标</label>
+            <select id="rank">
+              <option value="bw">总显存带宽</option><option value="mem">总显存</option><option value="cost">GPU 成本最低</option>
+              <option value="power">GPU 功耗最低</option><option value="vValue">每千元显存</option><option value="bValue">每千元带宽</option>
+            </select>
+          </div>
+          <div>
+            <label class="check"><input id="mods" type="checkbox" checked> 包含扩容卡</label>
+            <label class="check"><input id="exact" type="checkbox"> 必须配足卡数</label>
+          </div>
+        </div>
+        <p class="note" id="constraintNote" aria-live="polite"></p>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <div class="heading">
+          <h2 id="chartTitle"></h2>
+          <span class="legend note"><span><i class="dot Ampere"></i>Ampere</span><span><i class="dot Ada"></i>Ada</span><span><i class="dot Blackwell"></i>Blackwell</span></span>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="heading">
+          <h2 id="configTitle">可行配置</h2>
+          <div class="actions"><span id="configCount" class="note"></span><button id="exportConfig">导出配置 CSV</button></div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="configTitle">
+          <table><thead><tr>
+            <th>配置</th><th>架构</th><th>单卡显存（GB）</th><th>总显存（GB）</th><th>总带宽（TB/s）</th>
+            <th>板卡功耗（kW）</th><th>GPU 成本（元）</th><th>GB／千元</th><th>GB/s／千元</th>
+          </tr></thead><tbody id="configs"></tbody></table>
+        </div>
+        <p class="note">每行使用同一型号，卡数取预算、功耗和卡数限制内的最大值。可横向滚动查看全部指标。</p>
+      </div>
+    </section>
+
+    <section id="market" hidden>
+      <div class="panel">
+        <div class="heading">
+          <h2 id="marketTitle">市场估价快照</h2>
+          <div class="actions"><button id="reset">恢复原始数据</button><button id="exportMarket">导出市场 CSV</button></div>
+        </div>
+        <p class="note">可编辑估价、带宽与板卡功耗来试算，修改保存在当前浏览器。首发指导价使用原调研中的中国大陆口径，缺值显示为「—」。</p>
+        <div class="controls">
+          <div><label for="marketSearch">搜索型号</label><input id="marketSearch" type="search" placeholder="如 4090、PRO、48GB"></div>
+          <div><label for="marketArch">架构</label><select id="marketArch"><option value="All">全部</option><option>Ampere</option><option>Ada</option><option>Blackwell</option></select></div>
+          <div>
+            <label for="marketSort">排序指标</label>
+            <select id="marketSort"><option value="default">快照顺序</option><option value="vValue">每千元显存</option><option value="bValue">每千元带宽</option><option value="price">估价从低到高</option><option value="vram">显存从大到小</option></select>
+          </div>
+          <div><label class="check"><input type="checkbox" id="marketMods" checked> 包含扩容卡</label></div>
+        </div>
+        <p class="note" id="marketCount" aria-live="polite"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="marketTitle">
+          <table><thead><tr>
+            <th>GPU 型号</th><th>架构</th><th>显存（GB）</th><th>带宽（GB/s）</th><th>板卡功耗（W）</th>
+            <th>估价（元）</th><th>国行首发指导价（元）</th><th>较指导价</th><th>GB／千元</th><th>GB/s／千元</th><th>估价日期／来源</th>
+          </tr></thead><tbody id="marketRows"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" hidden>
+      <div class="panel">
+        <h2>估价日期与来源</h2>
+        <p>12 月 9 日的价格多为原调研记录的闲鱼中位数或参考价，11 月 10 日的价格沿用器灵参考价，RTX A4500 使用 12 月 1 日渠道报价。各笔挂单未经本次复核，适合作预算估算。</p>
+        <p><a href="https://vramglass.com/zh">VRAMGlass</a> · <a href="https://www.qlsoulmate.com/usedgpu/">器灵</a> · <a href="https://www.aistest.cn/">AI 显卡行情</a> · <a href="https://www.goofish.com/">闲鱼</a></p>
+        <h2>计算方法</h2>
+        <p>可用于 GPU 的金额为总预算减去预留。每个型号的卡数取卡数上限、金额可购卡数和功耗允许卡数三者的最小值。启用「必须配足卡数」时会过滤未达到上限的方案。</p>
+        <p>显存、带宽、成本与板卡功耗均按同型号单卡值乘以卡数。带宽使用十进制单位，1 TB/s = 1,000 GB/s。每千元指标以单卡显存或带宽除以单价再乘以 1,000。</p>
+        <h2>规格口径</h2>
+        <p>扩容卡以原卡标称带宽与功耗作为近似值。RTX PRO 4000 使用全尺寸版规格，RTX PRO 6000 96GB 使用 600 W 工作站版规格。RTX PRO 6000D 84GB 使用服务器版规格。</p>
+        <p><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-4000/">RTX PRO 4000</a> · <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-4500/">RTX PRO 4500</a> · <a href="https://www.nvidia.com/en-gb/products/workstations/professional-desktop-gpus/rtx-pro-5000/">RTX PRO 5000</a> · <a href="https://www.advantech.com/en-us/products/8d6a8886-b57e-493f-87c8-6f1e02d0608a/sky-tesl-6000db-84/mod_d2de353b-7f80-4c18-aa0b-98ce1472f227">RTX PRO 6000D</a></p>
+        <p>实际可用显存和吞吐取决于并行策略与互联拓扑。功耗字段仅统计 GPU 板卡，服务器实际输入功率还包括 CPU、风扇等部分。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    const original = [{"model": "RTX 3060 12GB", "architecture": "Ampere", "category": "GeForce", "vram_gb": 12, "bandwidth_gbs": 360, "price_rmb": 2094, "power_w": 170, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-01", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 3080 10GB", "architecture": "Ampere", "category": "GeForce", "vram_gb": 10, "bandwidth_gbs": 760, "price_rmb": 2700, "power_w": 320, "price_date": "2026-12-09", "launch_msrp_rmb": 5499, "modified": false, "id": "gpu-02", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 3080 12GB", "architecture": "Ampere", "category": "GeForce", "vram_gb": 12, "bandwidth_gbs": 912, "price_rmb": 3288, "power_w": 350, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-03", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 3080 Ti", "architecture": "Ampere", "category": "GeForce", "vram_gb": 12, "bandwidth_gbs": 912, "price_rmb": 3615, "power_w": 350, "price_date": "2026-11-10", "launch_msrp_rmb": 8999, "modified": false, "id": "gpu-04", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 3090", "architecture": "Ampere", "category": "GeForce", "vram_gb": 24, "bandwidth_gbs": 936, "price_rmb": 8999, "power_w": 350, "price_date": "2026-12-09", "launch_msrp_rmb": 11999, "modified": false, "id": "gpu-05", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 3090 Ti", "architecture": "Ampere", "category": "GeForce", "vram_gb": 24, "bandwidth_gbs": 1008, "price_rmb": 9440, "power_w": 450, "price_date": "2026-11-10", "launch_msrp_rmb": 14999, "modified": false, "id": "gpu-06", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4060 Ti 16GB", "architecture": "Ada", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 288, "price_rmb": 4000, "power_w": 165, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-07", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4070 Ti SUPER", "architecture": "Ada", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 672, "price_rmb": 6400, "power_w": 285, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-08", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4080", "architecture": "Ada", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 716.8, "price_rmb": 7725, "power_w": 320, "price_date": "2026-12-09", "launch_msrp_rmb": 9499, "modified": false, "id": "gpu-09", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4080 SUPER", "architecture": "Ada", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 736, "price_rmb": 9088, "power_w": 320, "price_date": "2026-11-10", "launch_msrp_rmb": 8099, "modified": false, "id": "gpu-10", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4090 D", "architecture": "Ada", "category": "GeForce", "vram_gb": 24, "bandwidth_gbs": 1008, "price_rmb": 21050, "power_w": 425, "price_date": "2026-11-10", "launch_msrp_rmb": 12999, "modified": false, "id": "gpu-11", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4090", "architecture": "Ada", "category": "GeForce", "vram_gb": 24, "bandwidth_gbs": 1008, "price_rmb": 24500, "power_w": 450, "price_date": "2026-12-09", "launch_msrp_rmb": 12999, "modified": false, "id": "gpu-12", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5060 Ti 16GB", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 448, "price_rmb": 4949, "power_w": 180, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-13", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5070 Ti", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 896, "price_rmb": 9860, "power_w": 300, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-14", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5080", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 960, "price_rmb": 13788, "power_w": 360, "price_date": "2026-12-09", "launch_msrp_rmb": 8299, "modified": false, "id": "gpu-15", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5090 D v2", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 24, "bandwidth_gbs": 1344, "price_rmb": 28507, "power_w": 575, "price_date": "2026-12-09", "launch_msrp_rmb": 16499, "modified": false, "id": "gpu-16", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5090 D", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 32, "bandwidth_gbs": 1792, "price_rmb": 34899, "power_w": 575, "price_date": "2026-12-09", "launch_msrp_rmb": 16499, "modified": false, "id": "gpu-17", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5090", "architecture": "Blackwell", "category": "GeForce", "vram_gb": 32, "bandwidth_gbs": 1792, "price_rmb": 52030, "power_w": 575, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-18", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX A4000", "architecture": "Ampere", "category": "Professional", "vram_gb": 16, "bandwidth_gbs": 448, "price_rmb": 9380, "power_w": 140, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-19", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX A4500", "architecture": "Ampere", "category": "Professional", "vram_gb": 20, "bandwidth_gbs": 640, "price_rmb": 10100, "power_w": 200, "price_date": "2026-12-01", "launch_msrp_rmb": null, "modified": false, "id": "gpu-20", "price_basis": "Channel quotation (prior survey)", "price_source_url": "https://www.aistest.cn/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX A5000", "architecture": "Ampere", "category": "Professional", "vram_gb": 24, "bandwidth_gbs": 768, "price_rmb": 18800, "power_w": 230, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-21", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX A6000", "architecture": "Ampere", "category": "Professional", "vram_gb": 48, "bandwidth_gbs": 768, "price_rmb": 31880, "power_w": 300, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-22", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4000 Ada", "architecture": "Ada", "category": "Professional", "vram_gb": 20, "bandwidth_gbs": 360, "price_rmb": 11350, "power_w": 130, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-23", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 4500 Ada", "architecture": "Ada", "category": "Professional", "vram_gb": 24, "bandwidth_gbs": 432, "price_rmb": 14600, "power_w": 210, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-24", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 5000 Ada", "architecture": "Ada", "category": "Professional", "vram_gb": 32, "bandwidth_gbs": 576, "price_rmb": 34150, "power_w": 250, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": false, "id": "gpu-25", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Reference specification; actual board may differ."}, {"model": "RTX 6000 Ada", "architecture": "Ada", "category": "Professional", "vram_gb": 48, "bandwidth_gbs": 960, "price_rmb": 60450, "power_w": 300, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-26", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX PRO 4000 Blackwell", "architecture": "Blackwell", "category": "Professional", "vram_gb": 24, "bandwidth_gbs": 672, "price_rmb": 12660, "power_w": 145, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-27", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Not SFF variant (432 GB/s, 70 W)."}, {"model": "RTX PRO 4500 Blackwell", "architecture": "Blackwell", "category": "Professional", "vram_gb": 32, "bandwidth_gbs": 896, "price_rmb": 24460, "power_w": 200, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-28", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX PRO 5000 48GB", "architecture": "Blackwell", "category": "Professional", "vram_gb": 48, "bandwidth_gbs": 1344, "price_rmb": 40450, "power_w": 300, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-29", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX PRO 5000 72GB", "architecture": "Blackwell", "category": "Professional", "vram_gb": 72, "bandwidth_gbs": 1344, "price_rmb": 64280, "power_w": 300, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-30", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Reference specification; actual board may differ."}, {"model": "RTX PRO 6000D 84GB", "architecture": "Blackwell", "category": "Professional", "vram_gb": 84, "bandwidth_gbs": 1398, "price_rmb": 63500, "power_w": 600, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-31", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Server edition; 600 W reference; verify cooling and SKU."}, {"model": "RTX PRO 6000 96GB", "architecture": "Blackwell", "category": "Professional", "vram_gb": 96, "bandwidth_gbs": 1792, "price_rmb": 128000, "power_w": 600, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": false, "id": "gpu-32", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Workstation Edition 600 W reference; Max-Q variant differs."}, {"model": "RTX 3070 16GB", "architecture": "Ampere", "category": "GeForce", "vram_gb": 16, "bandwidth_gbs": 448, "price_rmb": 3000, "power_w": 220, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": true, "id": "gpu-33", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}, {"model": "RTX 3080 20GB", "architecture": "Ampere", "category": "GeForce", "vram_gb": 20, "bandwidth_gbs": 760, "price_rmb": 4100, "power_w": 320, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": true, "id": "gpu-34", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}, {"model": "RTX 4080 32GB", "architecture": "Ada", "category": "GeForce", "vram_gb": 32, "bandwidth_gbs": 716.8, "price_rmb": 14800, "power_w": 320, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": true, "id": "gpu-35", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}, {"model": "RTX 4080 SUPER 32GB", "architecture": "Ada", "category": "GeForce", "vram_gb": 32, "bandwidth_gbs": 736, "price_rmb": 12900, "power_w": 320, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": true, "id": "gpu-36", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}, {"model": "RTX 4090 D 48GB", "architecture": "Ada", "category": "GeForce", "vram_gb": 48, "bandwidth_gbs": 1008, "price_rmb": 27160, "power_w": 425, "price_date": "2026-12-09", "launch_msrp_rmb": null, "modified": true, "id": "gpu-37", "price_basis": "Xianyu median / reference (prior survey)", "price_source_url": "https://vramglass.com/zh", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}, {"model": "RTX 4090 48GB", "architecture": "Ada", "category": "GeForce", "vram_gb": 48, "bandwidth_gbs": 1008, "price_rmb": 29950, "power_w": 450, "price_date": "2026-11-10", "launch_msrp_rmb": null, "modified": true, "id": "gpu-38", "price_basis": "Soulmate reference (prior survey)", "price_source_url": "https://www.qlsoulmate.com/usedgpu/", "notes": "Unofficial capacity modification; reference bandwidth/power assumed; verify full-card price, clocks and Linux driver."}];
+    const $ = id => document.getElementById(id);
+    const value = id => $(id).value;
+    const numeric = id => Number(value(id)) || 0;
+    const fmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 3 }).format;
+    const money = number => '¥' + fmt(number);
+    const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    const fields = {
+      bandwidth_gbs: '带宽',
+      power_w: '板卡功耗',
+      price_rmb: '估价'
+    };
+    const editable = Object.keys(fields);
+    const baseline = new Map(original.map(gpu => [gpu.id, gpu]));
+    const storageKey = 'gpu-market-planner-2026-12-09-v1';
+    let data = structuredClone(original);
+    let current = [];
+
+    if (new URLSearchParams(location.search).get('embed') === '1') $('banner').hidden = true;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+      for (const gpu of data) {
+        for (const field of editable) {
+          const entry = saved[gpu.id]?.[field];
+          if (Number.isFinite(entry) && entry > 0) gpu[field] = entry;
+        }
+      }
+    } catch {
+      $('saveStatus').textContent = '浏览器存储不可用，可导出 CSV 保存。';
+    }
+
+    function persist() {
+      try {
+        const values = data.map(gpu => [gpu.id, Object.fromEntries(editable.map(field => [field, gpu[field]]))]);
+        localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(values)));
+        $('saveStatus').textContent = '试算修改已保存在此浏览器。';
+      } catch {
+        $('saveStatus').textContent = '浏览器存储不可用，可导出 CSV 保存。';
+      }
+    }
+
+    const edited = gpu => editable.some(field => gpu[field] !== baseline.get(gpu.id)[field]);
+    const modelLabel = gpu => escapeHTML(gpu.model) + (gpu.modified ? ' <span class="tag">扩容</span>' : '');
+    const configuration = gpu => gpu.n + ' × ' + modelLabel(gpu);
+    const metrics = gpu => ({
+      ...gpu,
+      vValue: 1000 * gpu.vram_gb / gpu.price_rmb,
+      bValue: 1000 * gpu.bandwidth_gbs / gpu.price_rmb
+    });
+
+    function plan() {
+      const budget = Math.min(500000, Math.max(0, numeric('budget')));
+      const available = Math.max(0, budget - Math.max(0, numeric('reserve')));
+      const limit = numeric('count');
+      const cap = Math.max(0, numeric('powerCap'));
+      const exact = $('exact').checked;
+      const arch = value('arch');
+      const category = value('category');
+      const minVram = numeric('minVram');
+      const includeMods = $('mods').checked;
+
+      current = data
+        .filter(gpu => (arch === 'All' || gpu.architecture === arch)
+          && (category === 'All' || gpu.category === category)
+          && gpu.vram_gb >= minVram && (includeMods || !gpu.modified))
+        .map(metrics)
+        .map(gpu => {
+          const powerLimit = cap > 0 ? Math.floor((cap * 1000 + 1e-8) / gpu.power_w) : Infinity;
+          const n = Math.min(limit, Math.floor(available / gpu.price_rmb), powerLimit);
+          return {
+            ...gpu, n,
+            mem: n * gpu.vram_gb,
+            bw: n * gpu.bandwidth_gbs / 1000,
+            power: n * gpu.power_w / 1000,
+            cost: n * gpu.price_rmb
+          };
+        })
+        .filter(gpu => gpu.n > 0 && (!exact || gpu.n === limit));
+
+      const rank = value('rank');
+      const direction = ['cost', 'power'].includes(rank) ? 1 : -1;
+      current.sort((a, b) => direction * (a[rank] - b[rank]) || a.cost - b.cost || a.model.localeCompare(b.model));
+
+      $('constraintNote').textContent =
+        `GPU 可用预算 ${money(available)} · ${exact ? '固定' : '最多'} ${limit} 卡 · ${cap ? '板卡功耗上限 ' + cap + ' kW' : '板卡功耗不限'}`;
+      $('configCount').textContent = current.length + ' 种可行型号';
+      $('exportConfig').disabled = !current.length;
+      $('configs').innerHTML = current.map(gpu => `<tr>
+        <td>${configuration(gpu)}</td><td>${escapeHTML(gpu.architecture)}</td><td>${gpu.vram_gb}</td>
+        <td>${fmt(gpu.mem)}</td><td>${fmt(gpu.bw)}</td><td>${fmt(gpu.power)}</td><td>${fmt(gpu.cost)}</td>
+        <td>${gpu.vValue.toFixed(2)}</td><td>${gpu.bValue.toFixed(1)}</td></tr>`).join('')
+        || '<tr><td colspan="9">当前限制下没有可行配置。</td></tr>';
+
+      const summaries = [
+        ['最大总显存', 'mem', 'GB'],
+        ['最大总带宽', 'bw', 'TB/s'],
+        ['最高每千元显存', 'vValue', 'GB／千元']
+      ];
+      $('kpis').innerHTML = summaries.map(([title, key, unit]) => {
+        const best = [...current].sort((a, b) => b[key] - a[key] || a.cost - b.cost)[0];
+        return `<div class="kpi"><span class="note">${title}</span>
+          <strong>${best ? fmt(best[key]) + ' ' + unit : '—'}</strong>
+          <span class="note">${best ? configuration(best) + ' · ' + money(best.cost) : '暂无可行配置'}</span></div>`;
+      }).join('');
+
+      const unit = { bw: 'TB/s', mem: 'GB', cost: '元', power: 'kW', vValue: 'GB／千元', bValue: 'GB/s／千元' }[rank];
+      const top = current.slice(0, 10);
+      const max = Math.max(1e-12, ...top.map(gpu => gpu[rank]));
+      $('chartTitle').textContent = top.length
+        ? `前 ${top.length} 个方案 · ${$('rank').selectedOptions[0].text}`
+        : '方案图表';
+      $('chart').innerHTML = top.map(gpu => `<div class="chart-row"><div>${configuration(gpu)}</div>
+        <div class="track" aria-hidden="true"><div class="fill ${escapeHTML(gpu.architecture)}" style="width:${100 * gpu[rank] / max}%"></div></div>
+        <div class="chart-val">${fmt(gpu[rank])} ${unit}</div></div>`).join('')
+        || '<span class="note">暂无可绘制的配置。</span>';
+    }
+
+    function market() {
+      const query = value('marketSearch').trim().toLowerCase();
+      const arch = value('marketArch');
+      const sort = value('marketSort');
+      const includeMods = $('marketMods').checked;
+      const items = data.filter(gpu => gpu.model.toLowerCase().includes(query)
+        && (arch === 'All' || arch === gpu.architecture) && (includeMods || !gpu.modified)).map(metrics);
+      const order = {
+        price: (a, b) => a.price_rmb - b.price_rmb,
+        vram: (a, b) => b.vram_gb - a.vram_gb,
+        vValue: (a, b) => b.vValue - a.vValue,
+        bValue: (a, b) => b.bValue - a.bValue
+      };
+      if (order[sort]) items.sort(order[sort]);
+
+      const priceSource = {
+        '2026-11-10': '器灵参考价',
+        '2026-12-01': '渠道报价',
+        '2026-12-09': '闲鱼中位数／参考价'
+      };
+      $('marketRows').innerHTML = items.map(gpu => {
+        const msrp = gpu.launch_msrp_rmb;
+        const inputs = editable.map(field => `<td><input type="number" min="0.1" step="any"
+          aria-label="${escapeHTML(gpu.model + ' ' + fields[field])}" data-id="${gpu.id}" data-field="${field}" value="${gpu[field]}"></td>`).join('');
+        return `<tr><td title="${escapeHTML(gpu.notes)}">${modelLabel(gpu)}</td>
+          <td>${escapeHTML(gpu.architecture)}<div class="note">${gpu.category === 'Professional' ? '专业卡' : 'GeForce'}</div></td>
+          <td>${gpu.vram_gb}</td>${inputs}
+          <td>${msrp ? fmt(msrp) : '—'}</td><td>${msrp ? ((gpu.price_rmb / msrp - 1) * 100).toFixed(1) + '%' : '—'}</td>
+          <td>${gpu.vValue.toFixed(2)}</td><td>${gpu.bValue.toFixed(1)}</td>
+          <td><a href="${escapeHTML(gpu.price_source_url)}" target="_blank" rel="noopener">${gpu.price_date}</a>
+          <div class="note">${escapeHTML(priceSource[gpu.price_date] || gpu.price_basis)}</div>
+          ${edited(gpu) ? '<div class="note">已修改试算参数</div>' : ''}</td></tr>`;
+      }).join('') || '<tr><td colspan="11">没有匹配的型号。</td></tr>';
+      $('marketCount').textContent = `显示 ${items.length} / ${data.length} 款。可横向滚动查看估价来源。`;
+    }
+
+    function downloadCSV(name, rows) {
+      if (!rows.length) return;
+      const keys = Object.keys(rows[0]);
+      const quote = entry => '"' + String(entry ?? '').replace(/"/g, '""') + '"';
+      const csv = '\ufeff' + [keys.map(quote), ...rows.map(row => keys.map(key => quote(row[key])))].join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function setBudget(amount) {
+      $('budget').value = amount;
+      $('budgetRange').value = amount;
+      plan();
+    }
+    for (const amount of [50000, 100000, 200000, 300000, 400000, 500000]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = amount / 10000 + ' 万';
+      button.addEventListener('click', () => setBudget(amount));
+      $('quick').append(button);
+    }
+    $('budget').addEventListener('input', () => {
+      $('budgetRange').value = numeric('budget');
+      plan();
+    });
+    $('budget').addEventListener('change', () => setBudget(Math.min(500000, Math.max(5000, numeric('budget')))));
+    $('budgetRange').addEventListener('input', () => setBudget(numeric('budgetRange')));
+    for (const id of ['count', 'minVram', 'arch', 'category', 'powerCap', 'reserve', 'rank', 'mods', 'exact']) {
+      $(id).addEventListener('input', plan);
+    }
+    for (const id of ['marketSearch', 'marketArch', 'marketSort', 'marketMods']) {
+      $(id).addEventListener('input', market);
+    }
+
+    $('marketRows').addEventListener('change', event => {
+      const input = event.target;
+      const { id, field } = input.dataset;
+      const gpu = data.find(row => row.id === id);
+      if (!gpu || !editable.includes(field)) return;
+      const amount = input.valueAsNumber;
+      if (!Number.isFinite(amount) || amount <= 0) {
+        input.value = gpu[field];
+        return;
+      }
+      gpu[field] = amount;
+      persist();
+      market();
+      plan();
+    });
+    $('reset').addEventListener('click', () => {
+      if (!confirm('恢复市场快照中的估价、带宽和功耗？')) return;
+      data = structuredClone(original);
+      persist();
+      market();
+      plan();
+    });
+    $('exportConfig').addEventListener('click', () => downloadCSV('gpu-configurations.csv', current.map(gpu => ({
+      model: gpu.model, modified: gpu.modified, architecture: gpu.architecture, count: gpu.n,
+      vram_per_gpu_gb: gpu.vram_gb, total_vram_gb: gpu.mem, aggregate_bandwidth_tbs: gpu.bw,
+      board_power_kw: gpu.power, gpu_cost_rmb: gpu.cost, gb_per_1000_rmb: gpu.vValue, gbs_per_1000_rmb: gpu.bValue
+    }))));
+    $('exportMarket').addEventListener('click', () => downloadCSV('gpu-market-edited.csv',
+      data.map(gpu => ({ ...metrics(gpu), scenario_edited: edited(gpu) }))));
+
+    const tabs = [...document.querySelectorAll('[data-tab]')];
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        for (const other of tabs) {
+          other.setAttribute('aria-pressed', String(other === tab));
+          $(other.dataset.tab).hidden = other !== tab;
+        }
+      });
+    }
+    market();
+    plan();
+  </script>
+</body>
+</html>
