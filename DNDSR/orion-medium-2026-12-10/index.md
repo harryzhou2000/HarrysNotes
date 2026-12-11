@@ -15,6 +15,8 @@ image: "https://raw.githubusercontent.com/harryzhou2000/resources-0/d7566d4f0070
 
 **26 November–10 December 2026 · Redraw4-F2 · CUBRC Run 2**
 
+On 11 December the atlas was extended with M7 and M8 at physical step 2,000 and M-ST3-HLL at steady correction 10,000. The transient frames share the same physical time. The HLL steady frame reached its iteration cap. [Transient comparison](../orion-medium-2026-12-10-transient/#m7-and-m8-at-matched-step-2000) · [Steady HLL comparison](../orion-medium-2026-12-10-steady/#m-st3-hll-at-the-10000-correction-cap)
+
 The most informative forebody result is a matched comparison at \(t=50\). M5 with standard SA-IDDES and M5-WMLES with the wall-modeled branch predict almost the same heat flux at the four interior gauges. Their mean absolute errors are **25.5 and 25.6 kW/m²**. Changing the main flux to Roe M9 in M5-WMLES-RM9 raises that error to **32.4 kW/m²**. M5 nevertheless has a corrugated bow-shock pressure profile. Agreement at four wall gauges and smoothness of the captured shock measure different aspects of the solution.
 
 The two largest timed GPU changes occurred in different parts of a nonlinear update. Earlier staging and positivity work saved **7.6% of P1 and 21.8% of P2/Q3 update time** on the small Orion benchmark. The later face-residual, Jacobian and multigrid changes saved **18.5% and 12.5%** against their own newer baseline. A controlled 64-core CPU test gave **0.5% and 1.2%** less time per update from staged matrix-free limiting. The direct Medium-mesh GPU scale check measured **8.25% less time per P1 update** with identical accepted means.

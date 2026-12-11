@@ -294,3 +294,56 @@ Starts from **ST3-LAM 2000**. Retains M7’s restart, closure, shock flux and ti
 | Forebody heat flux | Meridian and experimental gauges |
 |---|---|
 | ![M8-NS-FU upstream forebody heat map](https://raw.githubusercontent.com/harryzhou2000/resources-0/d7566d4f0070f4946d4c9132ba797b2f0c213eb0/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/forebody.webp) | ![M8-NS-FU meridian heat profile and six experimental gauges](https://raw.githubusercontent.com/harryzhou2000/resources-0/d7566d4f0070f4946d4c9132ba797b2f0c213eb0/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/gauges.png) |
+
+#### Near-wall rotation over the M8 forebody at step 1,000
+
+At \(t=10\), alternating bands of positive and negative \(Q^*=Q D^2/U_\infty^2\) cross the upper forebody. Their signed contrast weakens with distance from the wall. The lower forebody is smoother away from its rim. The three cuts sample cell-centered \(Q^*\) along the local wall normal on the simulated half-domain.
+
+![Wall-parallel signed Q cuts at h/D of 0.00015, 0.0005 and 0.0015](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/forebody-q-slices-1000.webp)
+
+The upstream view includes isosurfaces within \(0.03D\) of the forebody. Color gives distance to the wall. The median distance of displayed surface vertices is \(0.00024D\) for \(Q^*=10\) and \(0.00020D\) for \(Q^*=40\). Cell values were averaged to vertices for isosurface extraction.
+
+![Upstream views of the Q*=10 and 40 surfaces above the forebody](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/forebody-q-upstream-1000.webp)
+
+The grazing view shows corrugated sheets following the capsule curvature at both thresholds, at true wall-normal scale. This instantaneous field does not establish distinct detached vortex cores or a causal link to the wall heat-flux bands.
+
+![Oblique and grazing views of the near-wall Q isosurfaces](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/forebody-q-angles-1000.webp)
+
+## M7 and M8 at matched step 2,000
+
+Both runs started from ST3-LAM and have reached \(t=20\). The four interior CUBRC gauges are listed in increasing meridian coordinate. Heat flux is the signed saved wall-face energy flux into the forebody, in kW/m². Both outer gauges remain unpaired.
+
+| Case | Gauge 2 | Gauge 3 | Gauge 4 | Gauge 5 | Mean absolute error |
+|---|---:|---:|---:|---:|---:|
+| CUBRC Run 2 | 250.8 | 325.4 | 300.6 | 241.8 | — |
+| M7-NS-FU | 84.6 | 310.7 | 383.2 | 406.2 | 107.0 |
+| M8-NS-FU | 96.1 | 350.0 | 81.1 | 657.3 | 203.6 |
+
+M8 gives 81.1 kW/m² at gauge 4 and 657.3 at gauge 5. Its four-gauge error has grown from 82.8 at step 500 to 203.6 at step 2,000. These are instantaneous loads.
+
+### M7-NS-FU · step 2,000
+
+![M7-NS-FU · Symmetry-plane Mach, pressure and temperature](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M7-NS-FU/S2000/symmetry.webp)
+
+![M7-NS-FU · Oblique and top Q*=10 surfaces colored by speed](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M7-NS-FU/S2000/q10.webp)
+
+![M7-NS-FU · Saved forebody wall heat flux](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M7-NS-FU/S2000/forebody.webp)
+
+![M7-NS-FU · Meridian heat flux against CUBRC](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M7-NS-FU/S2000/gauges.png)
+
+
+### M8-NS-FU · step 2,000
+
+![M8-NS-FU · Symmetry-plane Mach, pressure and temperature](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/symmetry.webp)
+
+![M8-NS-FU · Oblique and top Q*=10 surfaces colored by speed](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/q10.webp)
+
+![M8-NS-FU · Saved forebody wall heat flux](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/forebody.webp)
+
+![M8-NS-FU · Meridian heat flux against CUBRC](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/gauges.png)
+
+On the M8 upper forebody the near-wall bands persist. The median displayed surface-vertex distances from the forebody are \(0.00026D\) at \(Q^*=10\) and \(0.00020D\) at \(Q^*=40\). The oblique and grazing views retain the true wall-normal scale.
+
+![M8 signed Q at three heights above the wall](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/forebody-q-slices.webp)
+
+![M8 near-wall Q structures at step 2,000](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M8-NS-FU/S2000/forebody-q-angles.webp)

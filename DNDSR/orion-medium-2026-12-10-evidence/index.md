@@ -48,3 +48,5 @@ The two full-domain correction-8,000 sections use the exact same 145,986 VTK par
 
 
 The [figure collection](https://github.com/harryzhou2000/resources-0/tree/d7566d4f0070f4946d4c9132ba797b2f0c213eb0/2026/orion-medium-synthesis-2026-12-10) follows the paths in the image inventory. The timing and gauge records above are public downloads. Some original plan references require repository access.
+
+The [11 December frame records](data/dec11_frames.json) identify the checkpoints, saved boundary fluxes, gauge readings and figure checksums for the update. The earlier inventories describe the original atlas.

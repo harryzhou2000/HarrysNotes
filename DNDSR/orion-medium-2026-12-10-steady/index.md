@@ -422,3 +422,25 @@ Starts from **ST3-LAM 2000**. Fixes both blend weights to zero and chooses one p
 | Forebody heat flux | Meridian and experimental gauges |
 |---|---|
 | ![WM1-Fu-sparse5 upstream forebody heat map](https://raw.githubusercontent.com/harryzhou2000/resources-0/d7566d4f0070f4946d4c9132ba797b2f0c213eb0/2026/orion-medium-synthesis-2026-12-10/figures/WM1-Fu-sparse5/forebody.webp) | ![WM1-Fu-sparse5 meridian heat profile and six experimental gauges](https://raw.githubusercontent.com/harryzhou2000/resources-0/d7566d4f0070f4946d4c9132ba797b2f0c213eb0/2026/orion-medium-synthesis-2026-12-10/figures/WM1-Fu-sparse5/gauges.png) |
+
+## M-ST3-HLL at the 10,000-correction cap
+
+M-ST3-HLL restarted from the full-LLF correction-8,000 field on the Medium half mesh. It uses direct P1, SA-IDDES and full-upwind non-rotated Roe M9. Its pressure-ratio switch blends toward HLL between ratios 1.05 and 2. The M-ST3 reference uses LLF in that switch. The reference used one GPU and HLL used two, which also changes the rank-local AMG solves at a fixed correction count. The HLL run saved correction 10,000 with a relative density residual of 0.06925 against a target of \(10^{-5}\). Slurm recorded exit 2 after the capped solve.
+
+At equal correction counts, the forebody area mean rises from 261.5 (LLF) to 266.8 kW/m² (HLL). The largest difference among the gauges is at gauge 2. It rises by 30.2 kW/m² and remains below the measured 250.8 kW/m².
+
+| Case | Gauge 2 | Gauge 3 | Gauge 4 | Gauge 5 | Mean absolute error |
+|---|---:|---:|---:|---:|---:|
+| CUBRC Run 2 | 250.8 | 325.4 | 300.6 | 241.8 | — |
+| M-ST3 · LLF | 168.5 | 246.8 | 280.3 | 238.4 | 46.1 |
+| M-ST3-HLL | 198.7 | 253.1 | 284.2 | 244.7 | 35.9 |
+
+The two maps share the 180–360 kW/m² range. The difference uses HLL minus LLF on matched physical wall faces.
+
+![M-ST3-HLL symmetry-plane Mach, normalized pressure and temperature](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M-ST3-HLL/C10000/symmetry.webp)
+
+![Matched forebody maps at correction 10,000](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M-ST3-HLL/C10000/forebody_180_360.webp)
+
+![Wall-face heating difference at correction 10,000](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M-ST3-HLL/C10000/difference.webp)
+
+![Matched meridian profiles and CUBRC gauges](https://raw.githubusercontent.com/harryzhou2000/resources-0/b3877eb8c280f1590a6a92eaa8023b057fd308d5/2026/orion-medium-synthesis-2026-12-10/figures/M-ST3-HLL/C10000/meridian.webp)

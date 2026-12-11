@@ -1,0 +1,187 @@
+{
+  "frames": {
+    "M7-NS-FU": {
+      "manifest": "/home/harry/projects/DNDSR/data/out/Orion/wall_model_20261210/production/M7-NS-FU/run-S2000-manifest.json",
+      "wall_manifest": "/home/harry/projects/DNDSR/data/out/Orion/wall_model_20261210/production/M7-NS-FU/run-S2000-manifest.json",
+      "wall_sha256": "bdb52bd951e4ff6da2b7fe3f758fbd1b566ed452c52a876315070a0f88eb6c66",
+      "wall_frame": "Step 2,000 \u00b7 t = 20",
+      "wall_range_kW_m2": [
+        -68.68383905546837,
+        597.9854640954968
+      ],
+      "gauges": {
+        "1": {
+          "gauge_values_kW_m2": [
+            null,
+            84.62111322951095,
+            310.66051851804053,
+            383.1676749054545,
+            406.2316994501642,
+            null
+          ],
+          "four_gauge_mean_absolute_error_kW_m2": 107.00401192320328
+        }
+      },
+      "flow_input": "/home/harry/projects/DNDSR/data/out/Orion/wall_model_20261210/production/M7-NS-FU/run-D0-S2000.h5",
+      "flow_sha256": "35bf345321b4c377dcb2fde05f9b3aa0592662a2845dcec65c606c2b3b262d88",
+      "flow_label": "M7-NS-FU \u00b7 Step 2,000 \u00b7 t = 20",
+      "mesh_archive": "/home/harry/projects/DNDSR/data/mesh/Orion_str.cgns-merged-redraw4-F2.cgns_part_8.dnds.h5",
+      "n_cells": 7028611,
+      "n_cut": 145986,
+      "q10": {
+        "Qstar_min": -1134921.0576990373,
+        "Qstar_max": 20992.57526055444,
+        "isovalue_residual_max": 0.0017202534436364658,
+        "surface_cells": 903213
+      }
+    },
+    "M8-NS-FU": {
+      "manifest": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/M8/run-S2000-manifest.json",
+      "wall_manifest": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/M8/run-S2000-manifest.json",
+      "wall_sha256": "8f1b06874b4b98c3bb6ba8c6b98030de4e8135315e0c87e83ac8271173dd4b2c",
+      "wall_frame": "Step 2,000 \u00b7 t = 20",
+      "wall_range_kW_m2": [
+        -98.60254380852018,
+        1194.388760181135
+      ],
+      "gauges": {
+        "1": {
+          "gauge_values_kW_m2": [
+            null,
+            96.11461064052689,
+            350.0158524963818,
+            81.14777775009419,
+            657.2813528451967,
+            null
+          ],
+          "four_gauge_mean_absolute_error_kW_m2": 203.55390197785238
+        }
+      },
+      "flow_input": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/M8/run-D0-S2000.h5",
+      "flow_sha256": "a0c83222068269527772f65b5489c2cf4bcdec3b097cfac2623825b2c81ed6df",
+      "flow_label": "M8-NS-FU \u00b7 Step 2,000 \u00b7 t = 20",
+      "mesh_archive": "/home/harry/projects/DNDSR/data/mesh/Orion_str.cgns-merged-redraw4-F2.cgns_part_8.dnds.h5",
+      "n_cells": 7028611,
+      "n_cut": 145986,
+      "q10": {
+        "Qstar_min": -2654706.1187684145,
+        "Qstar_max": 29615.666619695723,
+        "isovalue_residual_max": 0.0018724811234278604,
+        "surface_cells": 1189612
+      }
+    },
+    "M-ST3-HLL": {
+      "manifest": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/HLL/run-D0-S1_0_10000-manifest.json",
+      "wall_manifest": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/HLL/run-D0-S1_0_10000-manifest.json",
+      "wall_sha256": "74eafb3417a7f060620d59befc223db1abfedd96182af75f056096ec2ea050f7",
+      "wall_frame": "Correction 10,000 \u00b7 capped",
+      "wall_range_kW_m2": [
+        15.500017307458624,
+        412.92280122918515
+      ],
+      "gauges": {
+        "1": {
+          "gauge_values_kW_m2": [
+            null,
+            198.69650490367124,
+            253.09946475133756,
+            284.16186283675404,
+            244.66779223727758,
+            null
+          ],
+          "four_gauge_mean_absolute_error_kW_m2": 35.934552083271186
+        }
+      },
+      "flow_input": "/mnt/ssd-SATARAID5/harry/DNDSR_recv/Orion/refresh_20261211/HLL/run-D0-S1_0_10000.h5",
+      "flow_sha256": "c7ed53b29279ddfa31915e77a77b3afcdb1042150b0541d685e0e5e3a4539803",
+      "flow_label": "M-ST3-HLL \u00b7 Correction 10,000 \u00b7 capped",
+      "mesh_archive": "/home/harry/projects/DNDSR/data/mesh/Orion_str.cgns-merged-redraw4-F2.cgns_part_8.dnds.h5",
+      "n_cells": 7028611,
+      "n_cut": 145986
+    }
+  },
+  "assets": [
+    {
+      "file": "figures/M7-NS-FU/S2000/symmetry.webp",
+      "sha256": "4748548d6d43b8e2e670d49ec3b615651588f0df74ec7f7bee27672f51e86897"
+    },
+    {
+      "file": "figures/M7-NS-FU/S2000/gauges.png",
+      "sha256": "3e91673874d0b689bc33cee356b67a09361b0c0fcd4ab10c7e21895a2ef35989"
+    },
+    {
+      "file": "figures/M7-NS-FU/S2000/q10.webp",
+      "sha256": "b121b549e693c13db93b96185807c8f7332c0a13621ad7b11aa07a5f53a87ff2"
+    },
+    {
+      "file": "figures/M7-NS-FU/S2000/forebody.webp",
+      "sha256": "6bc37fe7800dcc85702c8f4d2dd76a9582b2eef167654cc3490883fd547ff13d"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/symmetry.webp",
+      "sha256": "46a4d74bd1bb1947cec5e26a83e6d48f18b383defb51513f1b9434c4f68338c2"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/gauges.png",
+      "sha256": "5639d3a036560908df731e150cbbce1f695ec48db6b46c3acce505d3ea6206f0"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/q10.webp",
+      "sha256": "9bed6a72eee0c18c85c0b33b4198c4f151987f7f530b0aa7d0c6c7ad085e6c85"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/forebody.webp",
+      "sha256": "49cbc89bfbf4848650ffb13e345ae1a16283cbf2ba24c87a1fbe31b997d69f2b"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/symmetry.webp",
+      "sha256": "b4bf41c2edd0d73a0c5515516bf8c4c9a645b8da5fc06e93d4001c06257bdff7"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/gauges.png",
+      "sha256": "38fc0abca8882b818752b3fa9af8c2cd8afb405e1c1eaf7a82e64f41c610c00a"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/forebody.webp",
+      "sha256": "76312910562e3a93cfa36c0f7604cea1b7549fddbf990e921d2e5572d8de3d36"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/forebody-q-angles.webp",
+      "sha256": "c45ade3695f1450b0b86cd2ed5ee24cd089cb1cafe183be4cb3f82d862ca039d"
+    },
+    {
+      "file": "figures/M8-NS-FU/S2000/forebody-q-slices.webp",
+      "sha256": "f4354b497c455597901b0ddaafd6241a3b734aeda143f1557dda6d475021bd3f"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/forebody_180_360.webp",
+      "sha256": "7651f59baa5f29fa5ae1db92e3103666dab7c2e0d7cc6a1685dba3c764680714"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/meridian.webp",
+      "sha256": "294aeb43e33180f78760c1320e73aee370f9d4783d63b8be638c922a4dba8fbb"
+    },
+    {
+      "file": "figures/M-ST3-HLL/C10000/difference.webp",
+      "sha256": "099f66a40cab5467dd2d4ea1ed03479698046825ebef263901c52a42a0dd2cf2"
+    },
+    {
+      "file": "figures/M8-NS-FU/forebody-q-angles-1000.webp",
+      "sha256": "33341ab946ecf1173975100210cffa80d4ea8335145abcf0f7e2544ca6bae151"
+    },
+    {
+      "file": "figures/M8-NS-FU/forebody-q-slices-1000.webp",
+      "sha256": "243da2524b61d8c9a91883648a80d909d190afff107dc6e817b2abffa59eec34"
+    },
+    {
+      "file": "figures/M8-NS-FU/forebody-q-upstream-1000.webp",
+      "sha256": "0d8057273fcaab4c9afb34a28dc21499764e168f7a54ec1d542029ea1b8006fb"
+    }
+  ],
+  "M-ST3-HLL": {
+    "slurmJob": 1788959,
+    "slurmExit": "2:0",
+    "solverStatus": "capped",
+    "relativeResidual": 0.06925
+  }
+}
