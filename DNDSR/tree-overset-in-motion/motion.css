@@ -1,0 +1,45 @@
+.article-content figure.motion-film {
+    margin: 1.5em auto 2em;
+    max-width: 100%;
+}
+.motion-film video[hidden] { display: none !important; }
+.motion-film video { background: white; }
+.motion-film .motion-controls, .motion-film .motion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35em;
+    margin-block: .65em;
+    font-size: .86em;
+    line-height: 1.35;
+}
+.motion-film .motion-actions { justify-content: center; }
+.motion-film button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #81949c;
+    border-radius: .45em;
+    padding: .45em .75em;
+    cursor: pointer;
+}
+.motion-film button:is(:hover, :focus-visible, .at-mark) {
+    background-color: #0e948025;
+    border-color: #008a79;
+}
+.motion-film button[aria-pressed=true] {
+    background: #09645c;
+    color: white;
+    border-color: #09645c;
+}
+.motion-film .motion-position {
+    font-variant-numeric: tabular-nums;
+    margin-inline-start: auto;
+    white-space: nowrap;
+}
+.motion-film figcaption {
+    text-align: center;
+    font-size: .87em;
+    line-height: 1.55;
+}
+.motion-film figcaption a { white-space: nowrap; }
